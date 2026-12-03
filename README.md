@@ -1,6 +1,18 @@
-# Hamilton Extensions of Hypercube Matchings with Two or Four Uncovered Vertices
+# Every Matching of the 6-Cube Extends to a Hamilton Cycle
 
-Computational supplement to the paper by Marek Gałązka and Hanna Wdowicka. This repository provides explicit paths for selected six-dimensional near-perfect matchings. The proofs for all dimensions, including the four-uncovered-vertex case, are given in the paper.
+Computational materials for the manuscript by Marek Gałązka and Hanna Wdowicka.
+
+The [finite proof for the 6-cube](q6-proof/README.md) reduces a coordinate cut to a path-cover problem in its two five-dimensional halves. The exhaustive calculation treats 59 boundary configurations. It checks 84,716,366 path-cover witnesses for 24,192,955 representatives of maximal internal matchings. A separate program verifies the witnesses and the number of labelled matchings represented in each class. The paper handles the remaining dense matchings analytically. The result establishes the cyclic extension property for every matching of the six-dimensional hypercube.
+
+From the repository root, reproduce the finite proof and its independent verification with:
+
+```sh
+python3 q6-proof/audit.py --jobs 4 --output checked-audit.csv
+```
+
+To produce a Hamilton cycle for an individual matching, compile the [cycle constructor](q6-proof/extend_q6.cpp). An example run is given in the [verification instructions](q6-proof/README.md).
+
+The files in the repository root also preserve an earlier collection of explicit Hamilton paths for selected six-dimensional near-perfect matchings, described below. This optional set supports the prescribed-endpoint examples in the paper.
 
 ## Witness data
 
