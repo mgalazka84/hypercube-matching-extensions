@@ -1,6 +1,6 @@
 # Every Matching of the 6-Cube Extends to a Hamilton Cycle
 
-Computational materials for the manuscript by Marek Gałązka and Hanna Wdowicka.
+Computational materials for the manuscript by Marek Gałązka and Hanna Wdowicka. The source code is distributed under the [MIT License](LICENSE).
 
 The [finite proof for the 6-cube](q6-proof/README.md) reduces a coordinate cut to a path-cover problem in its two five-dimensional halves. The exhaustive calculation treats 59 boundary configurations. It checks 84,716,366 path-cover witnesses for 24,192,955 representatives of maximal internal matchings. A separate program verifies the witnesses and the number of labelled matchings represented in each class. The paper handles the remaining dense matchings analytically. The result establishes the cyclic extension property for every matching of the six-dimensional hypercube.
 
