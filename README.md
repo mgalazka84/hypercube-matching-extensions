@@ -14,6 +14,10 @@ To produce a Hamilton cycle for an individual matching, compile the [cycle const
 
 The files in the repository root also preserve an earlier collection of explicit Hamilton paths for selected six-dimensional near-perfect matchings, described below. This optional set supports the prescribed-endpoint examples in the paper.
 
+## Additional checks of the proof
+
+The supplement includes an [independent Burnside count and integer-programming checks](q6-proof/crosschecks/README.md), [exhaustive endpoint checks through dimension five](q6-proof/anchored/README.md), [full-audit resource measurements](q6-proof/measurements.md), and a [benchmark for the cycle constructor](q6-proof/constructor-benchmark/README.md). Each check has a reproducible command.
+
 ## Witness data
 
 The input contains 256 reproducibly generated near-perfect matchings of the 6-cube. Each has 31 edges and two uncovered vertices. The input covers 128 matchings whose uncovered vertices are distance three apart, and 128 at distance five. Every coordinate occurs in at least four matching edges. The generator rejects equivalent matchings under every cube automorphism fixing the unordered pair of uncovered vertices. Between the two distance groups equivalence is impossible.

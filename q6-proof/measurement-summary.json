@@ -1,0 +1,18 @@
+{
+  "labelled_maximal_matchings": 149106248,
+  "representatives": 24192955,
+  "path_covers": 84716366,
+  "release": "84ce8e953d590c446a53413575250c80b8a0e953",
+  "jobs": 4,
+  "orbits": 59,
+  "labelled_port_sets": 41160,
+  "stream_bytes": 3957066779,
+  "elapsed_gnu_s": 251.84,
+  "user_gnu_s": 1003.35,
+  "system_gnu_s": 11.3,
+  "largest_individual_RSS_KiB": 117460,
+  "sampled_tree_RSS_KiB": 133980,
+  "rss_sample_period_s": 0.1,
+  "rss_samples": 2483,
+  "sha256_csv": "4b4c1cb7abebcb3a24799fc2920ba5d3bcc82c81f0a9428f956274ecc5854bfe"
+}

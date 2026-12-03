@@ -1,0 +1,35 @@
+{
+  "port_configurations": 59,
+  "matchings": 118,
+  "queries": 2490,
+  "rows_by_required_ports": {
+    "2": 2,
+    "3": 10,
+    "4": 47
+  },
+  "rows_by_total_ports": {
+    "4": 30,
+    "6": 21,
+    "8": 8
+  },
+  "queries_by_required_ports": {
+    "2": 12,
+    "3": 132,
+    "4": 2346
+  },
+  "queries_by_total_ports": {
+    "4": 180,
+    "6": 630,
+    "8": 1680
+  },
+  "matching_size_ranges": {
+    "maximum": [
+      12,
+      14
+    ],
+    "sparse_maximal": [
+      10,
+      12
+    ]
+  }
+}

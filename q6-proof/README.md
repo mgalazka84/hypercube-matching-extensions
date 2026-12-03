@@ -22,6 +22,12 @@ The seven output columns are the two masks, the order of their simultaneous stab
 
 The required sets are the two-vertex subsets having one parity class, all three-vertex subsets, and all four-vertex subsets. Their 59 orbits cover 41,160 distinct labelled sets in the halfcube. The analytic part of the proof handles the empty set, single ports and two ports of opposite parities. The other column in `ports.csv` supplies the extra crossing positions shared by the two halfcubes. All extra positions in any one row have the same parity. Their addition balances the full set of ports.
 
+## Additional independent checks
+
+* [Small-cube base cases](anchored/README.md) check the uncovered-endpoint property for dimensions 2 through 5, including paths whose second endpoint is covered.
+* [Burnside count and binary integer model](crosschecks/README.md) recount the 59 symmetry orbits from the permutation cycles and check all external pairings for two selected maximal matchings in each type. The 2,490 stored edge masks can be checked using the Python standard library.
+* [Resource measurements](measurements.md) cover the full audit, compilation, hardware and memory accounting. The [constructor benchmarks](constructor-benchmark/README.md) use 8,000 fixed-seed inputs across eight matching sizes.
+
 ## Construct a cycle for a given matching
 
 `extend_q6.cpp` is a companion program for constructing a concrete 64-vertex cycle. The input is one prescribed edge per line as two integers from 0 to 63. Its output lists the vertices in cyclic order. The last vertex is adjacent to the first. The program checks the order against the original input before returning it.
@@ -33,6 +39,20 @@ c++ -O3 -std=c++17 extend_q6.cpp -o extend_q6
 ```
 
 The example is a maximal 29-edge matching with direction counts 5, 6, 5, 5, 4 and 4 (least-significant bit first). Its six uncovered vertices are 14, 31, 38, 40, 43 and 57. The constructor uses a separate backtracking search on the 64 vertices. The universal proof is checked by the exhaustive `audit.py` or `replay.py` calculation and the analytic argument in the article.
+
+## How the auxiliary labels are chosen
+
+For a fixed required set S, let a and b be its larger and smaller parity-class sizes. If a equals b, the extra mask is zero. Otherwise the extra set R contains exactly a−b labels of the underrepresented parity outside S. The same choice serves every matching and every query for that row. The verification reads the two masks from `ports.csv`. The masks are explicit witnesses for the existence of a suitable set; the proof can be replayed without reproducing the selection process.
+
+The following description reconstructs all choices in the table. Treat the labels as the integers 0 through 31 and write xor for bitwise exclusive OR.
+
+* If S has only one parity and two vertices, take R = {x xor 1 : x in S}. For three vertices take R = {x xor 31 : x in S}.
+* If S has four vertices all of the same parity, use x xor 1 for the five required masks `00000069`, `00000229`, `00000429`, `01000029`, and `00009009`. For the other three representatives use x xor 31. These recorded choices passed the exhaustive check.
+* For mixed unbalanced S, first maximize the number of cube symmetries preserving S and the candidate R setwise. If R has one member, next minimize its total Hamming distance to S. If R has two members, next maximize their mutual Hamming distance and then maximize the number whose bitwise antipodes lie in S. Resolve remaining ties by the increasing tuple of labels in R.
+
+Given a labelled set outside the table, take any cube symmetry mapping its representative to the desired set and apply the same map to R. The verifier checks all query pairings, so the lexicographic selection of a matching under symmetries preserving both masks does not restrict queries.
+
+To reconstruct the 59 archived extra masks, run `python3 choose_ports.py`. The exhaustive audit verifies each reconstructed choice for every permitted input.
 
 ## What the calculation checks
 

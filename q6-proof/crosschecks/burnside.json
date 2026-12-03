@@ -1,0 +1,49 @@
+{
+  "group_order": 3840,
+  "rows": [
+    {
+      "size": 2,
+      "minority": 0,
+      "labelled": 240,
+      "fixed_sum": 7680,
+      "orbits": 2
+    },
+    {
+      "size": 3,
+      "minority": 0,
+      "labelled": 1120,
+      "fixed_sum": 11520,
+      "orbits": 3
+    },
+    {
+      "size": 3,
+      "minority": 1,
+      "labelled": 3840,
+      "fixed_sum": 26880,
+      "orbits": 7
+    },
+    {
+      "size": 4,
+      "minority": 0,
+      "labelled": 3640,
+      "fixed_sum": 30720,
+      "orbits": 8
+    },
+    {
+      "size": 4,
+      "minority": 1,
+      "labelled": 17920,
+      "fixed_sum": 69120,
+      "orbits": 18
+    },
+    {
+      "size": 4,
+      "minority": 2,
+      "labelled": 14400,
+      "fixed_sum": 80640,
+      "orbits": 21
+    }
+  ],
+  "labelled_port_sets": 41160,
+  "port_orbits": 59
+}
