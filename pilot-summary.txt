@@ -1,0 +1,5 @@
+Matchings: 256; undirected terminal pairs per matching: 63
+Nonadjacent hole distances: {3: 128, 5: 128}
+Sorted coordinate frequency profiles: {(4, 4, 4, 5, 5, 9): 8, (4, 4, 4, 5, 7, 7): 13, (4, 4, 5, 5, 5, 8): 12, (4, 4, 5, 5, 6, 7): 62, (4, 5, 5, 5, 5, 7): 95, (4, 5, 5, 5, 6, 6): 33, (5, 5, 5, 5, 5, 6): 33}
+Verified Hamilton paths: 16128; invalid/missing: 0
+Reported independent completion attempts: total 115499, median 5, max 97
