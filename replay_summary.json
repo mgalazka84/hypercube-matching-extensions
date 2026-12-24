@@ -1,0 +1,41 @@
+{
+  "platform": "Linux x86_64, Debian 13",
+  "cpu": "AMD EPYC 9V74",
+  "available_logical_cpus": 9,
+  "compiler": "GCC 14.2.0",
+  "python": "3.12.16",
+  "protocol": "The three commands ran in succession. Elapsed wall times include compilation. Stream byte counts follow from the Q6P1 record lengths.",
+  "runs": [
+    {
+      "command": "python3 q6-proof/anchored/check_q5.py --proof-dir q6-proof --jobs 3",
+      "seconds": 26.245,
+      "rows": 3,
+      "reference": "q6-proof/anchored/q5.csv",
+      "verified_against_reference": true,
+      "orbits": 3239287,
+      "orders": 3239287,
+      "certificate_bytes": 229989416
+    },
+    {
+      "command": "python3 q6-proof/audit.py --jobs 4 --output ../verified59.csv",
+      "seconds": 281.297,
+      "rows": 59,
+      "reference": "q6-proof/audited.csv",
+      "verified_against_reference": true,
+      "orbits": 24192955,
+      "orders": 84716366,
+      "certificate_bytes": 3957066779
+    },
+    {
+      "command": "python3 audit_extra.py --jobs 4",
+      "seconds": 917.873,
+      "rows": 60,
+      "reference": "additional.csv",
+      "verified_against_reference": true,
+      "orbits": 45107434,
+      "orders": 245556186,
+      "certificate_bytes": 10619232418
+    }
+  ],
+  "total_certificate_bytes": 14806288613
+}
